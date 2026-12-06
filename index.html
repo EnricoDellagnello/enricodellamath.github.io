@@ -2,52 +2,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Enrico Dell'Agnello</title>
-
-
-</head>
-
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Enrico Dell'Agnello | Mathematics & Research</title>
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Enrico Dell'Agnello | Mathematics & Research</title>
+<title>Enrico Dell'Agnello - academics</title>
 
 <style>
 :root {
     --forest: #294B39;
-    --deep-green: #1F382B;
-    --sage: #849782;
-    --soft-sage: #DCE5D8;
-    --olive: #737D60;
-    --taupe: #A99D8E;
-    --soft-taupe: #E8E1D7;
+    --deep-green: #203B2D;
+    --sage: #879985;
+    --light-sage: #E5EAE1;
+    --tortora: #A99E91;
+    --light-tortora: #E9E3DA;
     --ivory: #F5F2EA;
     --white: #FFFDF8;
-    --text: #393F37;
+    --text: #41443D;
+    --muted: #77766D;
 }
 
 * {
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
@@ -57,624 +35,146 @@ body {
     color: var(--text);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 17px;
-    line-height: 1.85;
+    line-height: 1.9;
 }
 
-/* NAVIGATION */
+/* MAIN PAGE */
 
-.topbar {
-    background: var(--deep-green);
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
+main {
+    max-width: 1050px;
+    margin: 65px auto;
+    padding: 0 30px;
 }
 
-.logo {
+/* TITLE */
+
+h1 {
+    margin: 0;
+    padding: 65px 55px;
+    background: var(--forest);
     color: var(--white);
-    letter-spacing: 2px;
-}
-
-.topbar nav a {
-    color: #E5E9DF;
-    text-decoration: none;
-    margin: 0 10px;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-}
-
-.topbar nav a:hover {
-    color: #B8C9AC;
-}
-
-/* HEADER */
-
-.hero {
-    background: linear-gradient(
-        115deg,
-        #294B39,
-        #536F59,
-        #849782
-    );
-    color: white;
-    padding: 85px 10%;
-}
-
-.hero h1 {
-    color: white;
-    font-size: clamp(40px, 6vw, 66px);
+    border-bottom: 7px solid var(--sage);
+    font-size: clamp(35px, 6vw, 58px);
     font-weight: normal;
-    line-height: 1.2;
     letter-spacing: -1px;
+    line-height: 1.25;
 }
 
-.hero h2 {
-    color: #E0E7D8;
-    font-weight: normal;
-}
+/* INTRODUCTION */
 
-.hero p {
-    color: #F1F1E9;
-    max-width: 720px;
+main > p {
+    margin: 0;
+    padding: 40px 45px;
+    background: var(--white);
+    border-left: 4px solid var(--sage);
+    color: var(--text);
     font-size: 18px;
 }
 
-/* REMOVE DECORATIVE SYMBOLS */
+/* SECTION HEADINGS */
 
-.hero::before,
-.hero::after,
-.hero h1::before,
-.hero h1::after,
-h1::before,
-h1::after {
-    content: none !important;
-    display: none !important;
-}
-
-/* MAIN CONTENT */
-
-.container {
-    max-width: 1080px;
-    margin: auto;
-    padding: 55px 30px;
-}
-
-.section {
-    margin-bottom: 48px;
-}
-
-.section-heading h2 {
-    color: var(--forest);
-    font-size: 30px;
-    font-weight: normal;
-}
-
-.section-number {
-    color: var(--olive);
-}
-
-/* CONTENT PANELS */
-
-.panel,
-.intro {
-    background: var(--white);
-    padding: 32px;
-    border: 1px solid #E1DDD2;
-    border-radius: 6px;
-    box-shadow: 0 7px 22px #3143320A;
-}
-
-.panel p,
-.intro p {
-    color: #555A50;
-}
-
-/* RESEARCH AND WRITINGS */
-
-.research-box {
-    background: var(--forest);
-    color: white;
-    padding: 38px;
-    border-radius: 5px;
-}
-
-.research-box h3 {
-    color: #E2E9DC;
-    font-weight: normal;
-}
-
-.research-box p {
-    color: #F0F1E9;
-}
-
-.writing-box {
-    background: var(--soft-sage);
-    padding: 35px;
+h2 {
+    margin: 45px 0 0;
+    padding: 19px 30px;
+    background: var(--light-sage);
     border-left: 5px solid var(--sage);
-}
-
-.writing-box h3 {
     color: var(--forest);
+    font-size: 27px;
     font-weight: normal;
 }
 
-/* LINKS */
+/* WRITINGS SECTION */
 
-a {
-    color: var(--forest);
-    transition: color .2s ease;
+h2 + p {
+    min-height: 65px;
+    margin: 0;
+    padding: 25px 30px;
+    background: var(--white);
+    border-bottom: 1px solid var(--light-tortora);
 }
 
-a:hover {
-    color: var(--olive);
+/* CONTACT SECTION */
+
+h2:last-of-type {
+    background: var(--light-tortora);
+    border-left-color: var(--tortora);
 }
 
-/* CONTACT */
-
-.contact {
-    background: var(--soft-taupe);
-    padding: 35px;
-    border-left: 5px solid var(--taupe);
-}
-
-.contact h2 {
-    color: var(--forest);
-    font-weight: normal;
-}
-
-/* REMOVE THE UNREQUESTED INTERESTS SECTION */
-
-#interests {
-    display: none !important;
-}
-
-a[href="#interests"] {
-    display: none !important;
+h2:last-of-type + p {
+    background: var(--white);
+    padding: 30px;
+    border-left: 1px solid var(--tortora);
 }
 
 /* FOOTER */
 
 footer {
+    margin-top: 65px;
+    padding: 30px 20px;
     background: var(--deep-green);
-    color: #E8EADF;
+    color: var(--white);
     text-align: center;
-    padding: 30px;
+    font-size: 14px;
 }
 
 footer p {
-    color: #D2DACB;
+    margin: 3px;
+    color: #E2E8DE;
 }
 
-/* MOBILE */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 650px) {
-    .hero {
-        padding: 55px 25px;
+    main {
+        margin: 25px auto;
+        padding: 0 16px;
     }
 
-    .container {
-        padding: 35px 18px;
+    h1 {
+        padding: 40px 25px;
+        font-size: 36px;
     }
 
-    .panel,
-    .intro,
-    .contact {
-        padding: 22px;
+    main > p {
+        padding: 25px;
+        font-size: 16px;
+    }
+
+    h2 {
+        font-size: 23px;
+        padding: 16px 20px;
+    }
+
+    h2 + p {
+        padding: 20px;
+    }
+
+    footer {
+        margin-top: 40px;
     }
 }
 </style>
-
 </head>
 
 <body>
 
-<div class="topbar">
-    <div class="logo">ED. / MATHEMATICS</div>
-
-    <nav>
-        <a href="#about">About</a>
-        <a href="#interests">Interests</a>
-        <a href="#research">Research</a>
-        <a href="#writings">Writings</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</div>
-
-<header class="hero">
-    <div class="hero-label">
-        MATHEMATICS · RESEARCH · EXPLORATION
-    </div>
-
-    <h1>Enrico Dell'Agnello</h1>
-
-    <h2>Mathematics & Independent Research</h2>
-
-    <p>
-        Exploring mathematical structures, abstract ideas
-        and connections across contemporary mathematics.
-        A personal space for research, writing and exchange
-        of mathematical ideas.
-    </p>
-</header>
-
-<main class="container">
-
-    <section class="section" id="about">
-        <div class="section-heading">
-            <span class="section-number">01</span>
-            <h2>About Me</h2>
-        </div>
-
-        <div class="intro">
-            <p>
-                Welcome to my personal mathematical website.
-                I am interested in the exploration of abstract
-                mathematical structures, theories and ideas.
-            </p>
-
-            <p>
-                Here I collect my academic interests,
-                research projects, mathematical writings
-                and independent investigations.
-            </p>
-        </div>
-    </section>
-
-    <section class="section" id="interests">
-        <div class="section-heading">
-            <span class="section-number">02</span>
-            <h2>Mathematical Interests</h2>
-        </div>
-
-        <p class="section-description">
-            Some of the mathematical areas that currently
-            shape my interests and investigations.
-        </p>
-
-        <div class="interest-grid">
-
-            <article class="interest-card">
-                <span class="number">01 / HOMOTOPY</span>
-                <h3>Chromatic Homotopy Theory</h3>
-                <p>
-                    Homotopical structures, periodicity
-                    and their mathematical connections.
-                </p>
-            </article>
-
-            <article class="interest-card">
-                <span class="number">02 / GEOMETRY</span>
-                <h3>Arithmetic Geometry</h3>
-                <p>
-                    The interaction between algebraic
-                    geometry and arithmetic structures.
-                </p>
-            </article>
-
-            <article class="interest-card">
-                <span class="number">03 / CATEGORIES</span>
-                <h3>Six Functor Formalisms</h3>
-                <p>
-                    Categorical frameworks and their
-                    applications in modern mathematics.
-                </p>
-            </article>
-
-            <article class="interest-card">
-                <span class="number">04 / OTHER INTERESTS</span>
-                <h3>Gestalten</h3>
-                <p>
-                    An area of particular interest
-                    in my mathematical explorations.
-                </p>
-            </article>
-
-        </div>
-    </section>
-
-    <section class="section" id="research">
-        <div class="section-heading">
-            <span class="section-number">03</span>
-            <h2>Research</h2>
-        </div>
-
-        <div class="research-box">
-            <h3>Research Projects & Investigations</h3>
-
-            <p>
-                This section is dedicated to ongoing research,
-                mathematical questions, theoretical
-                investigations and the development of ideas.
-            </p>
-
-            <p>
-                Individual projects, abstracts and results
-                will be presented here as the work develops.
-            </p>
-        </div>
-    </section>
-
-    <section class="section" id="writings">
-        <div class="section-heading">
-            <span class="section-number">04</span>
-            <h2>Mathematical Writings</h2>
-        </div>
-
-        <div class="writing-box">
-            <h3>Notes, Essays & Publications</h3>
-
-            <p>
-                A growing collection of mathematical notes,
-                expository essays, proofs, observations,
-                research papers and preprints.
-            </p>
-
-            <p>
-                New contributions will be added to this
-                archive as they become available.
-            </p>
-        </div>
-    </section>
-
-    <section class="section" id="contact">
-        <div class="contact">
-            <h2>Contact & Correspondence</h2>
-
-            <p>
-                I welcome mathematical discussions,
-                exchanges of ideas and academic correspondence.
-            </p>
-
-            <p>
-                Email: add-your-email-here
-            </p>
-        </div>
-    </section>
-
-</main>
-
-<footer>
-    <p>Enrico Dell'Agnello · Mathematics & Research</p>
-    <p>Personal academic website · 2026</p>
-</footer>
-
-</body>
-</html>
-
-</head>
-
-<body>
-
-<div class="topbar">
-    <div class="logo">ED. / MATHEMATICS</div>
-
-    <nav>
-        <a href="#about">About</a>
-        <a href="#interests">Interests</a>
-        <a href="#research">Research</a>
-        <a href="#writings">Writings</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</div>
-
-<header class="hero">
-    <div class="hero-label">
-        MATHEMATICS · RESEARCH · EXPLORATION
-    </div>
-
-    <h1>Enrico Dell'Agnello</h1>
-
-    <h2>Mathematics & Independent Research</h2>
-
-    <p>
-        Exploring mathematical structures, abstract ideas
-        and connections across contemporary mathematics.
-        A personal space for research, writing and exchange
-        of mathematical ideas.
-    </p>
-</header>
-
-<main class="container">
-
-    <section class="section" id="about">
-        <div class="section-heading">
-            <span class="section-number">01</span>
-            <h2>About Me</h2>
-        </div>
-
-        <div class="intro">
-            <p>
-                Welcome to my personal mathematical website.
-                I am interested in the exploration of abstract
-                mathematical structures, theories and ideas.
-            </p>
-
-            <p>
-                Here I collect my academic interests,
-                research projects, mathematical writings
-                and independent investigations.
-            </p>
-        </div>
-    </section>
-
-    <section class="section" id="interests">
-        <div class="section-heading">
-            <span class="section-number">02</span>
-            <h2>Mathematical Interests</h2>
-        </div>
-
-        <p class="section-description">
-            Some of the mathematical areas that currently
-            shape my interests and investigations.
-        </p>
-
-        <div class="interest-grid">
-
-            <article class="interest-card">
-                <span class="number">01 / HOMOTOPY</span>
-                <h3>Chromatic Homotopy Theory</h3>
-                <p>
-                    Homotopical structures, periodicity
-                    and their mathematical connections.
-                </p>
-            </article>
-
-            <article class="interest-card">
-                <span class="number">02 / GEOMETRY</span>
-                <h3>Arithmetic Geometry</h3>
-                <p>
-                    The interaction between algebraic
-                    geometry and arithmetic structures.
-                </p>
-            </article>
-
-            <article class="interest-card">
-                <span class="number">03 / CATEGORIES</span>
-                <h3>Six Functor Formalisms</h3>
-                <p>
-                    Categorical frameworks and their
-                    applications in modern mathematics.
-                </p>
-            </article>
-
-            <article class="interest-card">
-                <span class="number">04 / OTHER INTERESTS</span>
-                <h3>Gestalten</h3>
-                <p>
-                    An area of particular interest
-                    in my mathematical explorations.
-                </p>
-            </article>
-
-        </div>
-    </section>
-
-    <section class="section" id="research">
-        <div class="section-heading">
-            <span class="section-number">03</span>
-            <h2>Research</h2>
-        </div>
-
-        <div class="research-box">
-            <h3>Research Projects & Investigations</h3>
-
-            <p>
-                This section is dedicated to ongoing research,
-                mathematical questions, theoretical
-                investigations and the development of ideas.
-            </p>
-
-            <p>
-                Individual projects, abstracts and results
-                will be presented here as the work develops.
-            </p>
-        </div>
-    </section>
-
-    <section class="section" id="writings">
-        <div class="section-heading">
-            <span class="section-number">04</span>
-            <h2>Mathematical Writings</h2>
-        </div>
-
-        <div class="writing-box">
-            <h3>Notes, Essays & Publications</h3>
-
-            <p>
-                A growing collection of mathematical notes,
-                expository essays, proofs, observations,
-                research papers and preprints.
-            </p>
-
-            <p>
-                New contributions will be added to this
-                archive as they become available.
-            </p>
-        </div>
-    </section>
-
-    <section class="section" id="contact">
-        <div class="contact">
-            <h2>Contact & Correspondence</h2>
-
-            <p>
-                I welcome mathematical discussions,
-                exchanges of ideas and academic correspondence.
-            </p>
-
-            <p>
-                Email: add-your-email-here
-            </p>
-        </div>
-    </section>
-
-</main>
-
-<footer>
-    <p>Enrico Dell'Agnello · Mathematics & Research</p>
-    <p>Personal academic website · 2026</p>
-</footer>
-
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-<body>
+<main>
 
     <h1>Enrico Dell'Agnello - academics</h1>
 
     <p>
-        
         I completed my Bachelor at the University of Pisa, in Italy. As of now, I am a second year Master student in Bonn and I am currently writing my thesis which touches topic
         ranging between chromatic homotopy theory and arithmetic Geomtry. More specifically I am interested in six functor formalisms and Gestalten.
     </p>
 
-   
-
     <h2>Things that I have written</h2>
 
-    <p>
-        
-    </p>
+    <p></p>
 
-    
     <h2>Contact</h2>
 
-    <p> A reason to post anything is to get a feedback, feel free to contact me at 
+    <p>
+        A reason to post anything is to get a feedback, feel free to contact me at
         Email: s48edell[at]uni-bonn.de
     </p>
 
@@ -682,6 +182,8 @@ footer p {
         <p>My Mathematics and Research Website</p>
         <p>© 2026</p>
     </footer>
+
+</main>
 
 </body>
 </html>
