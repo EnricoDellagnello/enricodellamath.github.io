@@ -15,297 +15,562 @@
 
 
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Enrico Dell'Agnello | Mathematics & Research</title>
+
+<style>
+:root {
+    --forest: #244B38;
+    --deep: #193B2C;
+    --sage: #71866B;
+    --olive: #A7B18C;
+    --light-green: #E4EADF;
+    --ivory: #F2F0E7;
+    --taupe: #D8D1C2;
+    --text: #343D34;
+    --muted: #73776D;
+    --white: #FFFDF8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+/* NAVIGATION */
+
+.topbar {
+    background: var(--deep);
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.topbar nav a {
+    color: #E7EBDD;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: .5px;
+}
+
+.topbar nav a:hover {
+    color: #B9C9A6;
+}
+
+/* MAIN HERO */
+
+.hero {
+    min-height: 430px;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            #829878 0,
+            transparent 34%
+        ),
+        linear-gradient(
+            120deg,
+            #193B2C,
+            #315C43 65%,
+            #71866B
+        );
+    color: white;
+    padding: 105px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "∫   ∑   π   ∞";
+    position: absolute;
+    right: 4%;
+    bottom: 10px;
+    font-size: clamp(35px, 7vw, 75px);
+    color: #FFFFFF23;
+    letter-spacing: 8px;
+}
+
+.hero-label {
+    color: #C8D6B7;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.15;
+    font-weight: normal;
+    letter-spacing: -2px;
+    max-width: 800px;
+}
+
+.hero h2 {
+    color: #D0DAC5;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: normal;
+    margin-top: 16px;
+}
+
+.hero p {
+    color: #E9EDE4;
+    max-width: 620px;
+    margin-top: 24px;
+    font-size: 18px;
+}
+
+/* GENERAL LAYOUT */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 30px;
+}
+
+.section {
+    margin-bottom: 65px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-number {
+    color: var(--sage);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--forest);
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.section-description {
+    max-width: 760px;
+    color: #596057;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    background: var(--white);
+    padding: 35px;
+    border-left: 5px solid var(--sage);
+    box-shadow: 0 8px 25px #3448340B;
+}
+
+.intro p + p {
+    margin-top: 18px;
+}
+
+/* INTERESTS */
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.interest-card {
+    background: var(--white);
+    padding: 30px;
+    min-height: 185px;
+    border-bottom: 4px solid var(--sage);
+    transition: transform .25s ease,
+                box-shadow .25s ease;
+}
+
+.interest-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #244B3818;
+}
+
+.interest-card .number {
+    color: var(--sage);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.interest-card h3 {
+    color: var(--forest);
+    font-size: 22px;
+    font-weight: normal;
+    margin: 12px 0;
+}
+
+.interest-card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* RESEARCH */
+
+.research-box {
+    background: var(--forest);
+    color: white;
+    padding: 45px;
+}
+
+.research-box h3 {
+    font-size: 26px;
+    font-weight: normal;
+    color: #DAE5D2;
+    margin-bottom: 18px;
+}
+
+.research-box p {
+    color: #E5EADF;
+    max-width: 750px;
+}
+
+/* WRITINGS */
+
+.writing-box {
+    background: var(--light-green);
+    padding: 35px;
+    border-left: 5px solid var(--sage);
+}
+
+.writing-box h3 {
+    color: var(--forest);
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+/* LINKS */
+
+a {
+    color: var(--forest);
+}
+
+.content-link {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--sage);
+    padding-bottom: 3px;
+}
+
+.content-link:hover {
+    color: var(--sage);
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 45px;
+    background: #DCE4D5;
+    border-top: 4px solid var(--forest);
+}
+
+.contact h2 {
+    color: var(--forest);
+    font-size: 29px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--deep);
+    color: #DCE3D6;
+    padding: 35px 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer p {
+    color: #BFCDB7;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .topbar {
+        padding: 18px 22px;
+    }
+
+    .topbar nav {
+        gap: 13px;
+    }
+
+    .hero {
+        padding: 65px 25px;
+    }
+
+    .container {
+        padding: 45px 20px;
+    }
+
+    .interest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .research-box,
+    .intro,
+    .contact {
+        padding: 27px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="logo">ED. / MATHEMATICS</div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#research">Research</a>
+        <a href="#writings">Writings</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</div>
+
+<header class="hero">
+    <div class="hero-label">
+        MATHEMATICS · RESEARCH · EXPLORATION
+    </div>
+
+    <h1>Enrico Dell'Agnello</h1>
+
+    <h2>Mathematics & Independent Research</h2>
+
+    <p>
+        Exploring mathematical structures, abstract ideas
+        and connections across contemporary mathematics.
+        A personal space for research, writing and exchange
+        of mathematical ideas.
+    </p>
+</header>
+
+<main class="container">
+
+    <section class="section" id="about">
+        <div class="section-heading">
+            <span class="section-number">01</span>
+            <h2>About Me</h2>
+        </div>
+
+        <div class="intro">
+            <p>
+                Welcome to my personal mathematical website.
+                I am interested in the exploration of abstract
+                mathematical structures, theories and ideas.
+            </p>
+
+            <p>
+                Here I collect my academic interests,
+                research projects, mathematical writings
+                and independent investigations.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="interests">
+        <div class="section-heading">
+            <span class="section-number">02</span>
+            <h2>Mathematical Interests</h2>
+        </div>
+
+        <p class="section-description">
+            Some of the mathematical areas that currently
+            shape my interests and investigations.
+        </p>
+
+        <div class="interest-grid">
+
+            <article class="interest-card">
+                <span class="number">01 / HOMOTOPY</span>
+                <h3>Chromatic Homotopy Theory</h3>
+                <p>
+                    Homotopical structures, periodicity
+                    and their mathematical connections.
+                </p>
+            </article>
+
+            <article class="interest-card">
+                <span class="number">02 / GEOMETRY</span>
+                <h3>Arithmetic Geometry</h3>
+                <p>
+                    The interaction between algebraic
+                    geometry and arithmetic structures.
+                </p>
+            </article>
+
+            <article class="interest-card">
+                <span class="number">03 / CATEGORIES</span>
+                <h3>Six Functor Formalisms</h3>
+                <p>
+                    Categorical frameworks and their
+                    applications in modern mathematics.
+                </p>
+            </article>
+
+            <article class="interest-card">
+                <span class="number">04 / OTHER INTERESTS</span>
+                <h3>Gestalten</h3>
+                <p>
+                    An area of particular interest
+                    in my mathematical explorations.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="section" id="research">
+        <div class="section-heading">
+            <span class="section-number">03</span>
+            <h2>Research</h2>
+        </div>
+
+        <div class="research-box">
+            <h3>Research Projects & Investigations</h3>
+
+            <p>
+                This section is dedicated to ongoing research,
+                mathematical questions, theoretical
+                investigations and the development of ideas.
+            </p>
+
+            <p>
+                Individual projects, abstracts and results
+                will be presented here as the work develops.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="writings">
+        <div class="section-heading">
+            <span class="section-number">04</span>
+            <h2>Mathematical Writings</h2>
+        </div>
+
+        <div class="writing-box">
+            <h3>Notes, Essays & Publications</h3>
+
+            <p>
+                A growing collection of mathematical notes,
+                expository essays, proofs, observations,
+                research papers and preprints.
+            </p>
+
+            <p>
+                New contributions will be added to this
+                archive as they become available.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="contact">
+            <h2>Contact & Correspondence</h2>
+
+            <p>
+                I welcome mathematical discussions,
+                exchanges of ideas and academic correspondence.
+            </p>
+
+            <p>
+                Email: add-your-email-here
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Enrico Dell'Agnello · Mathematics & Research</p>
+    <p>Personal academic website · 2026</p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
     
-<style>
-:root {
-    --sage: #879985;
-    --sage-dark: #596F5C;
-    --sage-light: #E2E9DF;
-    --taupe: #A99E91;
-    --taupe-light: #E9E2D9;
-    --ivory: #F3F0E8;
-    --olive: #737C5E;
-    --terracotta: #B47D69;
-    --ink: #41443C;
-    --muted: #777064;
-    --white: #FCFBF7;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    color: var(--ink);
-    background: var(--ivory);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 17px;
-    line-height: 1.85;
-}
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 38px 28px;
-}
-
-/* HERO */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    padding: 70px 55px;
-    border-radius: 5px;
-    color: var(--white);
-    background: linear-gradient(
-        125deg,
-        #526C58,
-        #849480 70%,
-        #A49A86
-    );
-    box-shadow: 0 15px 40px #596F5C20;
-}
-
-.eyebrow {
-    color: #E7D9BE;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.hero h1 {
-    margin: 24px 0 5px;
-    color: #FFFDF7;
-    font-size: clamp(42px, 7vw, 66px);
-    font-weight: normal;
-    letter-spacing: -1.5px;
-    line-height: 1.2;
-}
-
-.hero h2 {
-    color: #E5DED0;
-    font-size: clamp(21px, 3vw, 27px);
-    font-weight: normal;
-    border: none;
-    margin: 12px 0;
-}
-
-.hero p {
-    max-width: 650px;
-    color: #F4F1E9;
-    font-size: 18px;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 30px;
-}
-
-nav a {
-    padding: 7px 17px;
-    border: 1px solid #FFFFFF66;
-    border-radius: 3px;
-    color: white;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    text-decoration: none;
-    transition: background .2s, color .2s;
-}
-
-nav a:hover {
-    color: var(--sage-dark);
-    background: var(--ivory);
-}
-
-/* CONTENT PANELS */
-
-.panel {
-    margin-top: 27px;
-    padding: 34px;
-    border: 1px solid #E1DCCE;
-    border-radius: 5px;
-    background: var(--white);
-    box-shadow: 0 7px 24px #544D3E0A;
-}
-
-.section-label {
-    color: var(--terracotta);
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2.5px;
-}
-
-.panel h2 {
-    margin-top: 8px;
-    margin-bottom: 18px;
-    color: var(--sage-dark);
-    font-size: 29px;
-    font-weight: normal;
-}
-
-.panel p {
-    color: #55554C;
-}
-
-/* MATHEMATICAL INTEREST CARDS */
-
-.interest-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 25px;
-}
-
-.interest-card {
-    padding: 25px;
-    border-radius: 4px;
-    border-top: 4px solid;
-    transition: transform .2s ease;
-}
-
-.interest-card:hover {
-    transform: translateY(-4px);
-}
-
-.interest-card h3 {
-    margin: 9px 0;
-    font-size: 21px;
-    font-weight: normal;
-}
-
-.interest-card p {
-    margin-bottom: 0;
-    font-size: 15px;
-}
-
-.card-blue {
-    background: #E2E9DF;
-    border-color: var(--sage);
-}
-
-.card-blue h3 {
-    color: #536D57;
-}
-
-.card-coral {
-    background: #E9E2D9;
-    border-color: var(--taupe);
-}
-
-.card-coral h3 {
-    color: #796D60;
-}
-
-.card-teal {
-    background: #E9E8DD;
-    border-color: var(--olive);
-}
-
-.card-teal h3 {
-    color: #626B4F;
-}
-
-.card-purple {
-    background: #F0E4DE;
-    border-color: var(--terracotta);
-}
-
-.card-purple h3 {
-    color: #9B6957;
-}
-
-/* RESEARCH AND WRITINGS */
-
-.research-panel {
-    background: #E9EDE5;
-    border-left: 5px solid var(--sage-dark);
-}
-
-.writing-panel {
-    background: #EEE9E1;
-    border-left: 5px solid var(--taupe);
-}
-
-/* CONTACT */
-
-.contact-panel {
-    color: var(--white);
-    background: linear-gradient(
-        115deg,
-        #667761,
-        #878B77
-    );
-    border: none;
-}
-
-.contact-panel h2 {
-    color: white;
-}
-
-.contact-panel p {
-    color: #F3F0E8;
-}
-
-.contact-panel .section-label {
-    color: #E8D6B6;
-}
-
-.contact-panel a {
-    color: #FFF1D6;
-}
-
-/* LINKS AND FOOTER */
-
-a {
-    transition: color .2s;
-}
-
-main a {
-    color: var(--sage-dark);
-}
-
-main a:hover {
-    color: var(--terracotta);
-}
-
-footer {
-    margin-top: 30px;
-    padding: 25px;
-    border-top: 2px solid var(--sage);
-    color: var(--muted);
-    background: #E8E2D8;
-    text-align: center;
-    font-size: 14px;
-}
-
-@media (max-width: 650px) {
-    .container {
-        padding: 16px;
-    }
-
-    .hero {
-        padding: 40px 25px;
-    }
-
-    .panel {
-        padding: 23px;
-    }
-
-    .interest-grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
 
 <body>
 
